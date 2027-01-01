@@ -1,0 +1,918 @@
+{
+  "settings": {
+    "siteName": "TDW Network",
+    "siteTagline": "Invite-Only Roblox Community & Forum",
+    "noticeBanner": "TDW Network is a fictional Roblox roleplay community. Join our official Discord server for announcements & invites.",
+    "discordUrl": "https://discord.gg/tdw-network",
+    "gameUrl": "https://www.roblox.com/games/0000000000/TDW-Network",
+    "placeId": "0000000000",
+    "autoWhitelistOnLink": false,
+    "requireInviteToRegister": true,
+    "robloxApiKey": "tdw_rblx_53c5d355f60ecc13d319effd114a5a4b",
+    "lastHeartbeat": null,
+    "livePlayers": 0,
+    "liveServers": 0
+  },
+  "users": [
+    {
+      "id": "usr_9da5b7b17b90",
+      "username": "Admin",
+      "email": "admin@tdw.network",
+      "passwordHash": "$2a$10$jUOJ8OYFjW3WW/u/qrc97uPZ6aI9MmmuzmJ9tXantS9rd7gLyMcHC",
+      "role": "admin",
+      "avatarColor": "#5b8def",
+      "title": "Network Administrator",
+      "joinedAt": "2026-09-03T15:38:49.198Z",
+      "lastSeen": "2027-01-01T16:43:52.730Z",
+      "invitedBy": null,
+      "inviteCodeUsed": "SYSTEM",
+      "roblox": {
+        "linked": true,
+        "userId": "3361619821",
+        "username": "m_ssw",
+        "displayName": "STR4Y",
+        "avatarUrl": "https://tr.rbxcdn.com/30DAY-AvatarHeadshot-772B4765AFCDCA8B1C49AE2224972378-Png/150/150/AvatarHeadshot/Png/noFilter",
+        "linkedAt": "2027-01-01T16:09:50.701Z",
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null,
+        "pendingDisplayName": null,
+        "pendingAvatarUrl": null
+      },
+      "whitelist": {
+        "status": "whitelisted",
+        "updatedAt": "2027-01-01T16:09:58.769Z",
+        "updatedBy": "Admin",
+        "reason": "Updated to whitelisted by Admin"
+      },
+      "messagesCount": 26,
+      "threadsCount": 6,
+      "reactionsReceived": 51
+    },
+    {
+      "id": "usr_eaedf167c118",
+      "username": "Neralium",
+      "email": "neralium@tdw.network",
+      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
+      "role": "staff",
+      "avatarColor": "#c084fc",
+      "title": "TDW Forum Staff",
+      "joinedAt": "2026-10-03T15:38:49.198Z",
+      "lastSeen": "2027-01-01T15:38:48.764Z",
+      "invitedBy": "usr_9da5b7b17b90",
+      "inviteCodeUsed": "TDW-STAFF-01",
+      "roblox": {
+        "linked": true,
+        "userId": "24581920",
+        "username": "Neralium_RBLX",
+        "displayName": "Neralium",
+        "linkedAt": "2027-01-01T15:38:48.764Z",
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null
+      },
+      "whitelist": {
+        "status": "whitelisted",
+        "updatedAt": "2027-01-01T15:38:48.764Z",
+        "updatedBy": "Admin",
+        "reason": "Staff Verification"
+      },
+      "messagesCount": 19,
+      "threadsCount": 2,
+      "reactionsReceived": 31
+    },
+    {
+      "id": "usr_06fdcb521fb5",
+      "username": "MarcusV",
+      "email": "marcus@tdw.network",
+      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
+      "role": "member",
+      "avatarColor": "#34d399",
+      "title": "Verified Member",
+      "joinedAt": "2026-11-17T15:38:49.198Z",
+      "lastSeen": "2027-01-01T15:35:49.198Z",
+      "invitedBy": "usr_eaedf167c118",
+      "inviteCodeUsed": "TDW-DEMO-1001",
+      "roblox": {
+        "linked": true,
+        "userId": "88392014",
+        "username": "Marcus_Builds",
+        "displayName": "MarcusV",
+        "linkedAt": "2027-01-01T15:38:48.764Z",
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null
+      },
+      "whitelist": {
+        "status": "whitelisted",
+        "updatedAt": "2027-01-01T15:38:48.764Z",
+        "updatedBy": "Neralium",
+        "reason": "Approved application"
+      },
+      "messagesCount": 14,
+      "threadsCount": 1,
+      "reactionsReceived": 12
+    },
+    {
+      "id": "usr_b96591e3f5a3",
+      "username": "KieranH",
+      "email": "kieran@tdw.network",
+      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
+      "role": "member",
+      "avatarColor": "#f59e0b",
+      "title": "Member",
+      "joinedAt": "2026-12-20T15:38:49.198Z",
+      "lastSeen": "2027-01-01T15:36:49.198Z",
+      "invitedBy": "usr_9da5b7b17b90",
+      "inviteCodeUsed": "TDW-DEMO-1002",
+      "roblox": {
+        "linked": true,
+        "userId": "99124851",
+        "username": "Kieran_Plays",
+        "displayName": "Kieran",
+        "linkedAt": "2027-01-01T15:38:48.764Z",
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null
+      },
+      "whitelist": {
+        "status": "blacklisted",
+        "updatedAt": "2027-01-01T16:04:13.571Z",
+        "updatedBy": "Admin",
+        "reason": "Updated to blacklisted by Admin"
+      },
+      "messagesCount": 5,
+      "threadsCount": 0,
+      "reactionsReceived": 3
+    },
+    {
+      "id": "usr_c2fda2071b2a",
+      "username": "EliasR",
+      "email": "elias@tdw.network",
+      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
+      "role": "member",
+      "avatarColor": "#ef4444",
+      "title": "New Member",
+      "joinedAt": "2026-12-30T15:38:49.198Z",
+      "lastSeen": "2027-01-01T14:58:49.198Z",
+      "invitedBy": "usr_06fdcb521fb5",
+      "inviteCodeUsed": "TDW-DEMO-1003",
+      "roblox": {
+        "linked": false,
+        "userId": null,
+        "username": null,
+        "displayName": null,
+        "linkedAt": null,
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null
+      },
+      "whitelist": {
+        "status": "none",
+        "updatedAt": "2027-01-01T15:38:48.764Z",
+        "updatedBy": "SYSTEM",
+        "reason": "Roblox account not linked yet"
+      },
+      "messagesCount": 1,
+      "threadsCount": 0,
+      "reactionsReceived": 0
+    }
+  ],
+  "invites": [
+    {
+      "id": "inv_db391ece6873",
+      "code": "TDW-WELCOME-2027",
+      "createdBy": "usr_9da5b7b17b90",
+      "createdByUsername": "Admin",
+      "createdAt": "2027-01-01T15:38:48.764Z",
+      "maxUses": 10,
+      "uses": 0,
+      "usedBy": [],
+      "expiresAt": null,
+      "revoked": false,
+      "note": "Starter public demo invite code"
+    },
+    {
+      "id": "inv_afb0f52ccddc",
+      "code": "TDW-VIP1-9942",
+      "createdBy": "usr_9da5b7b17b90",
+      "createdByUsername": "Admin",
+      "createdAt": "2027-01-01T15:38:48.764Z",
+      "maxUses": 1,
+      "uses": 0,
+      "usedBy": [],
+      "expiresAt": null,
+      "revoked": false,
+      "note": "Single-use VIP invite"
+    },
+    {
+      "id": "inv_e84f976de09a",
+      "code": "TDW-TEST-4410",
+      "createdBy": "usr_eaedf167c118",
+      "createdByUsername": "Neralium",
+      "createdAt": "2027-01-01T15:38:48.764Z",
+      "maxUses": 5,
+      "uses": 0,
+      "usedBy": [],
+      "expiresAt": null,
+      "revoked": false,
+      "note": "Community tester wave"
+    },
+    {
+      "id": "inv_0236fde6b104",
+      "code": "TDW-4225-167C",
+      "createdBy": "usr_9da5b7b17b90",
+      "createdByUsername": "Admin",
+      "createdAt": "2027-01-01T16:07:43.679Z",
+      "maxUses": 20,
+      "uses": 0,
+      "usedBy": [],
+      "expiresAt": null,
+      "revoked": false,
+      "note": ""
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat_information",
+      "name": "Information",
+      "description": "Here you can link your Roblox, find game link, etc.",
+      "order": 1
+    },
+    {
+      "id": "cat_community",
+      "name": "Community & Roleplay",
+      "description": "General discussion, group coordination, suggestions, and member support.",
+      "order": 2
+    }
+  ],
+  "forums": [
+    {
+      "id": "announcements",
+      "categoryId": "cat_information",
+      "name": "Announcements",
+      "description": "Official news, patch releases, and community updates from TDW staff.",
+      "icon": "file",
+      "type": "forum",
+      "order": 1
+    },
+    {
+      "id": "development",
+      "categoryId": "cat_information",
+      "name": "Development",
+      "description": "Sneak peeks, build logs, scripting updates, and roadmap discussions.",
+      "icon": "code",
+      "type": "forum",
+      "order": 2
+    },
+    {
+      "id": "rules",
+      "categoryId": "cat_information",
+      "name": "Rules",
+      "description": "Community guidelines, roleplay expectations, and forum conduct.",
+      "icon": "shield",
+      "type": "forum",
+      "order": 3
+    },
+    {
+      "id": "controls",
+      "categoryId": "cat_information",
+      "name": "Controls",
+      "description": "A list of game controls and keybinds for PC and mobile players.",
+      "icon": "sliders",
+      "type": "forum",
+      "order": 4
+    },
+    {
+      "id": "documents",
+      "categoryId": "cat_information",
+      "name": "Documents",
+      "description": "Official handbooks, lore archives, and verified community documents.",
+      "icon": "doc",
+      "type": "forum",
+      "order": 5
+    },
+    {
+      "id": "blacklists",
+      "categoryId": "cat_information",
+      "name": "Blacklists",
+      "description": "Public archive of revoked accounts and community blacklist records.",
+      "icon": "ban",
+      "type": "forum",
+      "order": 6
+    },
+    {
+      "id": "polls",
+      "categoryId": "cat_information",
+      "name": "Polls",
+      "description": "Vote on upcoming features, events, and server changes.",
+      "icon": "poll",
+      "type": "forum",
+      "order": 7
+    },
+    {
+      "id": "discord",
+      "categoryId": "cat_information",
+      "name": "Discord",
+      "description": "Link to our current Discord server.",
+      "icon": "discord",
+      "type": "link",
+      "externalUrl": "https://discord.gg/tdw-network",
+      "order": 8
+    },
+    {
+      "id": "game-link",
+      "categoryId": "cat_information",
+      "name": "Game Link",
+      "description": "Here you can find the updated game link and launch directly into it.",
+      "icon": "gamepad",
+      "type": "route",
+      "route": "game-link",
+      "order": 9
+    },
+    {
+      "id": "general",
+      "categoryId": "cat_community",
+      "name": "General Discussion",
+      "description": "Chat about anything related to TDW Network and Roblox.",
+      "icon": "chat",
+      "type": "forum",
+      "order": 1
+    },
+    {
+      "id": "introductions",
+      "categoryId": "cat_community",
+      "name": "Introductions",
+      "description": "New to the network? Introduce yourself to the community here.",
+      "icon": "user",
+      "type": "forum",
+      "order": 2
+    },
+    {
+      "id": "suggestions",
+      "categoryId": "cat_community",
+      "name": "Suggestions & Feedback",
+      "description": "Propose new features, map updates, or forum improvements.",
+      "icon": "bulb",
+      "type": "forum",
+      "order": 3
+    },
+    {
+      "id": "support",
+      "categoryId": "cat_community",
+      "name": "Whitelist Support",
+      "description": "Need help linking your Roblox account or checking whitelist status?",
+      "icon": "help",
+      "type": "forum",
+      "order": 4
+    }
+  ],
+  "threads": [
+    {
+      "id": "thr_welcome",
+      "forumId": "announcements",
+      "title": "Welcome to the New TDW Network Forum & Whitelist System",
+      "prefix": "Announcement",
+      "prefixColor": "#ef4444",
+      "authorId": "usr_9da5b7b17b90",
+      "pinned": true,
+      "locked": false,
+      "views": 413,
+      "createdAt": "2026-12-22T15:38:49.199Z",
+      "updatedAt": "2026-12-31T15:38:49.199Z",
+      "posts": [
+        {
+          "id": "pst_e79fb8ea5998",
+          "authorId": "usr_9da5b7b17b90",
+          "content": "Welcome to **TDW Network**!\n\nTo play the Roblox experience, every member must complete our 4-step onboarding process:\n1. **Get an Invite** from an existing community member or staff.\n2. **Register on the Forum** using your invite code, username, email, and password.\n3. **Link Your Roblox Account** from the `Game Link` or `Link Roblox` page.\n4. **Get Whitelisted** — once verified and approved by staff in the Admin Panel, you can launch straight into the game!\n\nOur API server syncs directly with Roblox in real time. Enjoy your stay!",
+          "createdAt": "2026-12-22T15:38:49.199Z",
+          "likes": [
+            "usr_eaedf167c118",
+            "usr_06fdcb521fb5",
+            "usr_b96591e3f5a3",
+            "usr_9da5b7b17b90"
+          ]
+        },
+        {
+          "id": "pst_04133d1123d5",
+          "authorId": "usr_eaedf167c118",
+          "content": "If anyone runs into issues verifying their Roblox bio code or getting assigned to a group, feel free to drop a message in the chatbox or open a thread in **Whitelist Support**.",
+          "createdAt": "2026-12-23T15:38:49.199Z",
+          "likes": [
+            "usr_9da5b7b17b90",
+            "usr_06fdcb521fb5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thr_devlog_1",
+      "forumId": "development",
+      "title": "Devlog #14 — Live API Whitelist Bridge & Assembly Hall Lighting",
+      "prefix": "Dev",
+      "prefixColor": "#3b82f6",
+      "authorId": "usr_9da5b7b17b90",
+      "pinned": false,
+      "locked": false,
+      "views": 268,
+      "createdAt": "2026-12-26T15:38:49.199Z",
+      "updatedAt": "2026-12-29T15:38:49.199Z",
+      "posts": [
+        {
+          "id": "pst_71e88b038ca1",
+          "authorId": "usr_9da5b7b17b90",
+          "content": "We have completed the integration between the TDW web forum and the Roblox `HttpService` whitelist endpoint:\n\n- Instant `GET /api/roblox/whitelist/check?userId=` verification on `PlayerAdded`\n- In-game verification code support (`POST /api/roblox/verify`)\n- Real-time server heartbeat so live player counts appear right on the homepage\n\nMore visual upgrades for the main hall are coming this week.",
+          "createdAt": "2026-12-26T15:38:49.199Z",
+          "likes": [
+            "usr_eaedf167c118",
+            "usr_06fdcb521fb5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thr_rules_1",
+      "forumId": "rules",
+      "title": "Official Community & In-Game Rules (Updated 2027)",
+      "prefix": "Guide",
+      "prefixColor": "#10b981",
+      "authorId": "usr_9da5b7b17b90",
+      "pinned": true,
+      "locked": true,
+      "views": 530,
+      "createdAt": "2026-12-18T15:38:49.199Z",
+      "updatedAt": "2026-12-18T15:38:49.199Z",
+      "posts": [
+        {
+          "id": "pst_55e74a78df6c",
+          "authorId": "usr_9da5b7b17b90",
+          "content": "Please review the core rules before participating on the forum or in-game:\n\n1. **Respect Everyone** — Harassment, slurs, hate speech, and toxic behavior result in immediate blacklisting.\n2. **No Invite Selling or Sharing** — Your invite codes are tied to your account history.\n3. **One Roblox Account Per Member** — Alt accounts without staff approval are prohibited.\n4. **Stay In Character** during formal events and follow staff instructions.\n5. **No Exploits** — Attempting to bypass the whitelist API or exploit inside Roblox results in a permanent ban.",
+          "createdAt": "2026-12-18T15:38:49.199Z",
+          "likes": [
+            "usr_eaedf167c118"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thr_controls_1",
+      "forumId": "controls",
+      "title": "Complete Game Controls & Keybind Reference",
+      "prefix": "Guide",
+      "prefixColor": "#10b981",
+      "authorId": "usr_eaedf167c118",
+      "pinned": true,
+      "locked": false,
+      "views": 194,
+      "createdAt": "2026-12-21T15:38:49.199Z",
+      "updatedAt": "2026-12-21T15:38:49.199Z",
+      "posts": [
+        {
+          "id": "pst_2e58d31c1187",
+          "authorId": "usr_eaedf167c118",
+          "content": "**Standard Controls (PC):**\n- `W A S D` — Move\n- `Shift` — Sprint\n- `E` — Interact / Open Doors / Sit\n- `M` — Toggle Music & Ambient Audio\n- `Tab` — Player Roster & Group Tags\n- `/` — Open In-Game Chat\n- `F` — Focus / Emote Menu\n\nMobile users will automatically see touch buttons for Interact, Sprint, and Menu.",
+          "createdAt": "2026-12-21T15:38:49.199Z",
+          "likes": [
+            "usr_06fdcb521fb5",
+            "usr_b96591e3f5a3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thr_intro_1",
+      "forumId": "introductions",
+      "title": "Hey everyone! MarcusV here — glad to be whitelisted",
+      "prefix": "Member",
+      "prefixColor": "#8b5cf6",
+      "authorId": "usr_06fdcb521fb5",
+      "pinned": false,
+      "locked": false,
+      "views": 64,
+      "createdAt": "2026-12-28T15:38:49.199Z",
+      "updatedAt": "2026-12-30T15:38:49.199Z",
+      "posts": [
+        {
+          "id": "pst_3d1c4205d454",
+          "authorId": "usr_06fdcb521fb5",
+          "content": "Got my invite earlier this week and linked my Roblox account smoothly. Looking forward to the next community event!",
+          "createdAt": "2026-12-28T15:38:49.199Z",
+          "likes": [
+            "usr_9da5b7b17b90",
+            "usr_eaedf167c118"
+          ]
+        }
+      ]
+    }
+  ],
+  "chatMessages": [
+    {
+      "id": "msg_6e96b19be187",
+      "authorId": "usr_eaedf167c118",
+      "content": "If you need help linking your Roblox account or getting accepted into a group, contact me — TDW Forum Staff.",
+      "createdAt": "2027-01-01T14:56:49.199Z"
+    },
+    {
+      "id": "msg_3f7133a2864a",
+      "authorId": "usr_06fdcb521fb5",
+      "content": "Just tested the new whitelist API check in Studio, worked instantaneously on join!",
+      "createdAt": "2027-01-01T15:13:49.199Z"
+    },
+    {
+      "id": "msg_2d2995af3532",
+      "authorId": "usr_b96591e3f5a3",
+      "content": "Hey staff, I linked my Roblox profile just now. Waiting on whitelist approval when someone is free.",
+      "createdAt": "2027-01-01T15:24:49.199Z"
+    },
+    {
+      "id": "msg_356febbcd0ed",
+      "authorId": "usr_9da5b7b17b90",
+      "content": "Checking the Admin Panel queue right now! Welcome to everyone joining via the new invite wave.",
+      "createdAt": "2027-01-01T15:34:49.199Z"
+    },
+    {
+      "id": "msg_0b3fdbae4ae3",
+      "authorId": "usr_9da5b7b17b90",
+      "content": "yo",
+      "createdAt": "2027-01-01T16:06:50.415Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log_b050aac5e533",
+      "action": "GROUP_CREATE",
+      "actor": "Admin",
+      "target": "Sturmabteilung",
+      "details": "Privacy: request",
+      "createdAt": "2027-01-01T16:48:15.361Z"
+    },
+    {
+      "id": "log_41f409c40c89",
+      "action": "GROUP_CREATE",
+      "actor": "Admin",
+      "target": "Sturmabteilung",
+      "details": "Privacy: request",
+      "createdAt": "2027-01-01T16:48:15.322Z"
+    },
+    {
+      "id": "log_196bc88dbf77",
+      "action": "GROUP_MEMBER_UPDATE",
+      "actor": "Admin",
+      "target": "Admin in Assembly Guard",
+      "details": "Status: approved",
+      "createdAt": "2027-01-01T16:43:45.110Z"
+    },
+    {
+      "id": "log_c3c31bafba67",
+      "action": "WHITELIST_UPDATE",
+      "actor": "Admin",
+      "target": "Admin",
+      "details": "Status -> whitelisted (Updated to whitelisted by Admin)",
+      "createdAt": "2027-01-01T16:09:58.769Z"
+    },
+    {
+      "id": "log_42e0b10f9326",
+      "action": "ROBLOX_LINK",
+      "actor": "Admin",
+      "target": "m_ssw (3361619821)",
+      "details": "Verified via manual-confirm. Whitelist status: pending",
+      "createdAt": "2027-01-01T16:09:50.701Z"
+    },
+    {
+      "id": "log_d31d73f6d853",
+      "action": "INVITE_CREATE",
+      "actor": "Admin",
+      "target": "1 code(s)",
+      "details": "Max uses: 20",
+      "createdAt": "2027-01-01T16:07:43.679Z"
+    },
+    {
+      "id": "log_6070c1bb4d84",
+      "action": "INVITE_DELETE",
+      "actor": "Admin",
+      "target": "SXYED-3750-89FF",
+      "details": "Deleted invite code",
+      "createdAt": "2027-01-01T16:07:42.695Z"
+    },
+    {
+      "id": "log_65abac00dba7",
+      "action": "INVITE_CREATE",
+      "actor": "Admin",
+      "target": "1 code(s)",
+      "details": "Max uses: 1",
+      "createdAt": "2027-01-01T16:07:28.325Z"
+    },
+    {
+      "id": "log_6dc6c10a8679",
+      "action": "THREAD_DELETE",
+      "actor": "Admin",
+      "target": "het712374",
+      "details": "Removed thread",
+      "createdAt": "2027-01-01T16:06:43.715Z"
+    },
+    {
+      "id": "log_8bc5b4da65f6",
+      "action": "ROBLOX_UNLINK",
+      "actor": "Admin",
+      "target": "m_ssw",
+      "details": "User unlinked their Roblox account",
+      "createdAt": "2027-01-01T16:05:46.461Z"
+    },
+    {
+      "id": "log_586762d7f050",
+      "action": "WHITELIST_UPDATE",
+      "actor": "Admin",
+      "target": "Admin",
+      "details": "Status -> whitelisted (Updated to whitelisted by Admin)",
+      "createdAt": "2027-01-01T16:04:52.884Z"
+    },
+    {
+      "id": "log_e377d0c50581",
+      "action": "ADMIN_ROBLOX_LINK",
+      "actor": "Admin",
+      "target": "Admin",
+      "details": "Manually linked m_ssw (3361619821)",
+      "createdAt": "2027-01-01T16:04:48.574Z"
+    },
+    {
+      "id": "log_be7497475caa",
+      "action": "WHITELIST_UPDATE",
+      "actor": "Admin",
+      "target": "KieranH",
+      "details": "Status -> blacklisted (Updated to blacklisted by Admin)",
+      "createdAt": "2027-01-01T16:04:13.571Z"
+    },
+    {
+      "id": "log_bac10ef4e2b3",
+      "action": "ROBLOX_LINK",
+      "actor": "Admin",
+      "target": "m_ssw (3361619821)",
+      "details": "Verified via manual-confirm. Whitelist status: pending",
+      "createdAt": "2027-01-01T16:03:23.909Z"
+    },
+    {
+      "id": "log_451a53a57748",
+      "action": "ROBLOX_UNLINK",
+      "actor": "Admin",
+      "target": "TDW_Director",
+      "details": "User unlinked their Roblox account",
+      "createdAt": "2027-01-01T15:51:09.746Z"
+    },
+    {
+      "id": "log_24193c566993",
+      "action": "THREAD_CREATE",
+      "actor": "Admin",
+      "target": "het712374",
+      "details": "Posted in General Discussion",
+      "createdAt": "2027-01-01T15:43:34.993Z"
+    },
+    {
+      "id": "log_4af799116918",
+      "action": "SYSTEM_INIT",
+      "actor": "SYSTEM",
+      "target": "Database",
+      "details": "Initialized TDW Network database with default admin, categories, and sample invites.",
+      "createdAt": "2027-01-01T15:38:48.764Z"
+    }
+  ],
+  "groups": [
+    {
+      "id": "grp_1",
+      "name": "Assembly Guard",
+      "tagline": "Ceremonial hall security and event coordination unit.",
+      "description": "The Assembly Guard coordinates community ceremonies, manages hall access, and assists new members during scheduled Roblox sessions.",
+      "category": "Factions",
+      "language": "English (US)",
+      "privacy": "request",
+      "avatarUrl": "/images/slide-1.jpg",
+      "bannerUrl": "/images/slide-4.jpg",
+      "accentColor": "#4c7ef3",
+      "robloxDivisionName": "",
+      "robloxUniformSet": "",
+      "views": 152,
+      "createdAt": "2027-01-01T16:38:55.582Z",
+      "createdBy": "usr_016a3b5393e9",
+      "roles": [
+        {
+          "id": "role_ag_lead",
+          "name": "Commander",
+          "color": "#f59e0b",
+          "robloxRankKey": "",
+          "isLeader": true,
+          "order": 1
+        },
+        {
+          "id": "role_ag_off",
+          "name": "Officer",
+          "color": "#3b82f6",
+          "robloxRankKey": "",
+          "isLeader": false,
+          "order": 2
+        },
+        {
+          "id": "role_ag_mem",
+          "name": "Member",
+          "color": "#94a3b8",
+          "robloxRankKey": "",
+          "isLeader": false,
+          "order": 3
+        }
+      ],
+      "members": [
+        {
+          "userId": "usr_016a3b5393e9",
+          "roleId": "role_ag_lead",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:38:55.582Z"
+        },
+        {
+          "userId": "usr_7c7170184cac",
+          "roleId": "role_ag_off",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:38:55.582Z"
+        },
+        {
+          "userId": "usr_950e81ba2e20",
+          "roleId": "role_ag_mem",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:38:55.582Z"
+        },
+        {
+          "userId": "usr_9da5b7b17b90",
+          "roleId": "role_ag_mem",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:43:52.696Z"
+        }
+      ],
+      "posts": [
+        {
+          "id": "gp_6b16975dd7be",
+          "authorId": "usr_016a3b5393e9",
+          "content": "Welcome to the Assembly Guard group page! Admins can edit the PFP, banner, roles, and Roblox Uniform/Overhead mapping anytime using the Edit Group button.",
+          "createdAt": "2027-01-01T16:38:55.582Z",
+          "likes": [
+            "usr_7c7170184cac"
+          ]
+        }
+      ],
+      "discussions": [],
+      "events": [
+        {
+          "id": "ge_1087bdf9bcb8",
+          "title": "Weekly Hall Assembly",
+          "date": "2027-01-04",
+          "description": "General community meetup inside the main hall.",
+          "createdBy": "usr_016a3b5393e9"
+        }
+      ],
+      "resources": []
+    },
+    {
+      "id": "grp_2",
+      "name": "Administration Corps",
+      "tagline": "Network moderation, whitelist reviews, and technical operations.",
+      "description": "Official staff group overseeing forum administration, invite distribution, and Roblox server integrations.",
+      "category": "Administration",
+      "language": "English (US)",
+      "privacy": "invite",
+      "avatarUrl": "/images/slide-3.jpg",
+      "bannerUrl": "/images/slide-2.jpg",
+      "accentColor": "#a855f7",
+      "robloxDivisionName": "",
+      "robloxUniformSet": "",
+      "views": 94,
+      "createdAt": "2027-01-01T16:38:55.582Z",
+      "createdBy": "usr_016a3b5393e9",
+      "roles": [
+        {
+          "id": "role_ac_dir",
+          "name": "Director",
+          "color": "#ef4444",
+          "robloxRankKey": "",
+          "isLeader": true,
+          "order": 1
+        },
+        {
+          "id": "role_ac_mod",
+          "name": "Moderator",
+          "color": "#a855f7",
+          "robloxRankKey": "",
+          "isLeader": false,
+          "order": 2
+        }
+      ],
+      "members": [
+        {
+          "userId": "usr_016a3b5393e9",
+          "roleId": "role_ac_dir",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:38:55.582Z"
+        },
+        {
+          "userId": "usr_7c7170184cac",
+          "roleId": "role_ac_mod",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:38:55.582Z"
+        }
+      ],
+      "posts": [],
+      "discussions": [],
+      "events": [],
+      "resources": []
+    },
+    {
+      "id": "grp_04afbfd7929e",
+      "name": "Sturmabteilung",
+      "tagline": "The Sturmabteilung was the original paramilitary organization under Adolf Hitler and the Nazi Party of Germany",
+      "description": "The Sturmabteilung was the original paramilitary organization under Adolf Hitler and the Nazi Party of Germany",
+      "category": "Factions",
+      "language": "English (US)",
+      "privacy": "request",
+      "avatarUrl": "https://media.discordapp.net/attachments/1588555344232325202/1588598824077885460/2e7f7faa-afd9-4711-899d-7d4362cbe39b.png?ex=6b392972&is=6b37d7f2&hm=19d9e522532e4248f53cb9fc4b7546d71c159110009a3b49062d28e705c1a0fc&format=webp&quality=lossless&width=512&height=502",
+      "bannerUrl": "https://media.discordapp.net/attachments/1588555344232325202/1588598824446861546/2fkr3ej.png?ex=6b392972&is=6b37d7f2&hm=4543a1b409a89a55a7b352fd8d22463597ce775c7f132a0841d4299e02e3ad56&format=webp&quality=lossless",
+      "accentColor": "#4c7ef3",
+      "robloxDivisionName": "",
+      "robloxUniformSet": "",
+      "views": 2,
+      "createdAt": "2027-01-01T16:48:15.322Z",
+      "createdBy": "usr_9da5b7b17b90",
+      "roles": [
+        {
+          "id": "role_4b6ffbce26d5",
+          "name": "Leader",
+          "color": "#f59e0b",
+          "robloxRankKey": "",
+          "isLeader": true,
+          "order": 1
+        },
+        {
+          "id": "role_803a512f1257",
+          "name": "Member",
+          "color": "#94a3b8",
+          "robloxRankKey": "",
+          "isLeader": false,
+          "order": 2
+        }
+      ],
+      "members": [
+        {
+          "userId": "usr_9da5b7b17b90",
+          "roleId": "role_4b6ffbce26d5",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:48:15.322Z"
+        }
+      ],
+      "posts": [],
+      "discussions": [],
+      "events": [],
+      "resources": []
+    },
+    {
+      "id": "grp_61aa0844004a",
+      "name": "Sturmabteilung",
+      "tagline": "The Sturmabteilung was the original paramilitary organization under Adolf Hitler and the Nazi Party of Germany",
+      "description": "The Sturmabteilung was the original paramilitary organization under Adolf Hitler and the Nazi Party of Germany",
+      "category": "Factions",
+      "language": "English (US)",
+      "privacy": "request",
+      "avatarUrl": "https://media.discordapp.net/attachments/1588555344232325202/1588598824077885460/2e7f7faa-afd9-4711-899d-7d4362cbe39b.png?ex=6b392972&is=6b37d7f2&hm=19d9e522532e4248f53cb9fc4b7546d71c159110009a3b49062d28e705c1a0fc&format=webp&quality=lossless&width=512&height=502",
+      "bannerUrl": "https://media.discordapp.net/attachments/1588555344232325202/1588598824446861546/2fkr3ej.png?ex=6b392972&is=6b37d7f2&hm=4543a1b409a89a55a7b352fd8d22463597ce775c7f132a0841d4299e02e3ad56&format=webp&quality=lossless",
+      "accentColor": "#4c7ef3",
+      "robloxDivisionName": "",
+      "robloxUniformSet": "",
+      "views": 5,
+      "createdAt": "2027-01-01T16:48:15.360Z",
+      "createdBy": "usr_9da5b7b17b90",
+      "roles": [
+        {
+          "id": "role_47987d7da15c",
+          "name": "Leader",
+          "color": "#f59e0b",
+          "robloxRankKey": "",
+          "isLeader": true,
+          "order": 1
+        },
+        {
+          "id": "role_68ea9e91051c",
+          "name": "Member",
+          "color": "#94a3b8",
+          "robloxRankKey": "",
+          "isLeader": false,
+          "order": 2
+        }
+      ],
+      "members": [
+        {
+          "userId": "usr_9da5b7b17b90",
+          "roleId": "role_47987d7da15c",
+          "status": "approved",
+          "joinedAt": "2027-01-01T16:48:15.360Z"
+        }
+      ],
+      "posts": [],
+      "discussions": [],
+      "events": [],
+      "resources": []
+    }
+  ]
+}
