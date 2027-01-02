@@ -23,7 +23,7 @@
       "avatarColor": "#5b8def",
       "title": "Network Administrator",
       "joinedAt": "2026-09-03T15:38:49.198Z",
-      "lastSeen": "2027-01-02T14:42:00.774Z",
+      "lastSeen": "2027-01-02T14:50:12.806Z",
       "invitedBy": null,
       "inviteCodeUsed": "SYSTEM",
       "roblox": {
@@ -52,166 +52,6 @@
       "bannerUrl": "https://i.pinimg.com/1200x/8a/71/aa/8a71aaf8a8f7706823303d13c9c1c42f.jpg",
       "bio": "sxyed wuz here",
       "gender": "Male"
-    },
-    {
-      "id": "usr_eaedf167c118",
-      "username": "Neralium",
-      "email": "neralium@tdw.network",
-      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
-      "role": "staff",
-      "avatarColor": "#c084fc",
-      "title": "TDW Forum Staff",
-      "joinedAt": "2026-10-03T15:38:49.198Z",
-      "lastSeen": "2027-01-01T15:38:48.764Z",
-      "invitedBy": "usr_9da5b7b17b90",
-      "inviteCodeUsed": "TDW-STAFF-01",
-      "roblox": {
-        "linked": true,
-        "userId": "24581920",
-        "username": "Neralium_RBLX",
-        "displayName": "Neralium",
-        "linkedAt": "2027-01-01T15:38:48.764Z",
-        "verifyCode": null,
-        "pendingUsername": null,
-        "pendingUserId": null
-      },
-      "whitelist": {
-        "status": "whitelisted",
-        "updatedAt": "2027-01-01T15:38:48.764Z",
-        "updatedBy": "Admin",
-        "reason": "Staff Verification"
-      },
-      "messagesCount": 19,
-      "threadsCount": 2,
-      "reactionsReceived": 31
-    },
-    {
-      "id": "usr_06fdcb521fb5",
-      "username": "MarcusV",
-      "email": "marcus@tdw.network",
-      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
-      "role": "member",
-      "avatarColor": "#34d399",
-      "title": "Verified Member",
-      "joinedAt": "2026-11-17T15:38:49.198Z",
-      "lastSeen": "2027-01-01T15:35:49.198Z",
-      "invitedBy": "usr_eaedf167c118",
-      "inviteCodeUsed": "TDW-DEMO-1001",
-      "roblox": {
-        "linked": true,
-        "userId": "88392014",
-        "username": "Marcus_Builds",
-        "displayName": "MarcusV",
-        "linkedAt": "2027-01-01T15:38:48.764Z",
-        "verifyCode": null,
-        "pendingUsername": null,
-        "pendingUserId": null
-      },
-      "whitelist": {
-        "status": "whitelisted",
-        "updatedAt": "2027-01-01T15:38:48.764Z",
-        "updatedBy": "Neralium",
-        "reason": "Approved application"
-      },
-      "messagesCount": 14,
-      "threadsCount": 1,
-      "reactionsReceived": 12
-    },
-    {
-      "id": "usr_b96591e3f5a3",
-      "username": "KieranH",
-      "email": "kieran@tdw.network",
-      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
-      "role": "member",
-      "avatarColor": "#f59e0b",
-      "title": "Member",
-      "joinedAt": "2026-12-20T15:38:49.198Z",
-      "lastSeen": "2027-01-01T15:36:49.198Z",
-      "invitedBy": "usr_9da5b7b17b90",
-      "inviteCodeUsed": "TDW-DEMO-1002",
-      "roblox": {
-        "linked": true,
-        "userId": "99124851",
-        "username": "Kieran_Plays",
-        "displayName": "Kieran",
-        "linkedAt": "2027-01-01T15:38:48.764Z",
-        "verifyCode": null,
-        "pendingUsername": null,
-        "pendingUserId": null
-      },
-      "whitelist": {
-        "status": "blacklisted",
-        "updatedAt": "2027-01-01T16:04:13.571Z",
-        "updatedBy": "Admin",
-        "reason": "Updated to blacklisted by Admin"
-      },
-      "messagesCount": 5,
-      "threadsCount": 0,
-      "reactionsReceived": 3
-    },
-    {
-      "id": "usr_c2fda2071b2a",
-      "username": "EliasR",
-      "email": "elias@tdw.network",
-      "passwordHash": "$2a$10$FVa4Q9b.0G.IDkrIEF/40uP9WXNDBNTruMrX7roSSvyA3SZLi1IOC",
-      "role": "member",
-      "avatarColor": "#ef4444",
-      "title": "New Member",
-      "joinedAt": "2026-12-30T15:38:49.198Z",
-      "lastSeen": "2027-01-01T14:58:49.198Z",
-      "invitedBy": "usr_06fdcb521fb5",
-      "inviteCodeUsed": "TDW-DEMO-1003",
-      "roblox": {
-        "linked": false,
-        "userId": null,
-        "username": null,
-        "displayName": null,
-        "linkedAt": null,
-        "verifyCode": null,
-        "pendingUsername": null,
-        "pendingUserId": null
-      },
-      "whitelist": {
-        "status": "none",
-        "updatedAt": "2027-01-01T15:38:48.764Z",
-        "updatedBy": "SYSTEM",
-        "reason": "Roblox account not linked yet"
-      },
-      "messagesCount": 1,
-      "threadsCount": 0,
-      "reactionsReceived": 0
-    },
-    {
-      "id": "usr_df496d24a6b2",
-      "username": "Adolf Hitler",
-      "email": "hitler@tdw.network",
-      "passwordHash": "$2a$10$BwqqL2NTSRjwXgDOzlNiqOaneaoAMBjcktVydXtzZyvSvLYbsSLIW",
-      "role": "member",
-      "avatarColor": "#5b8def",
-      "title": "New Member",
-      "joinedAt": "2027-01-02T14:27:02.469Z",
-      "lastSeen": "2027-01-02T14:27:02.732Z",
-      "invitedBy": "usr_9da5b7b17b90",
-      "inviteCodeUsed": "TDW-4225-167C",
-      "roblox": {
-        "linked": false,
-        "userId": null,
-        "username": null,
-        "displayName": null,
-        "linkedAt": null,
-        "verifyCode": null,
-        "pendingUsername": null,
-        "pendingUserId": null
-      },
-      "whitelist": {
-        "status": "none",
-        "updatedAt": "2027-01-02T14:27:02.469Z",
-        "updatedBy": "SYSTEM",
-        "reason": "Link your Roblox account to apply for whitelist."
-      },
-      "messagesCount": 0,
-      "threadsCount": 0,
-      "reactionsReceived": 0
     }
   ],
   "invites": [
@@ -915,7 +755,7 @@
       "accentColor": "#4c7ef3",
       "robloxDivisionName": "",
       "robloxUniformSet": "",
-      "views": 5,
+      "views": 6,
       "createdAt": "2027-01-01T16:48:15.322Z",
       "createdBy": "usr_9da5b7b17b90",
       "roles": [
