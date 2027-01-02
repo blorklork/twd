@@ -372,15 +372,15 @@ app.post('/api/auth/register', (req, res) => {
   const db = getDb();
   const { inviteCode, username, email, password } = req.body || {};
 
-  const cleanUser = String(username || '').trim();
+  const cleanUser = String(username || '').trim().replace(/\s+/g, ' ');
   const cleanEmail = String(email || '').trim().toLowerCase();
   const cleanPass = String(password || '');
 
-  if (cleanUser.length < 3 || cleanUser.length > 24) {
-    return res.status(400).json({ error: 'Username must be between 3 and 24 characters.' });
+  if (cleanUser.length < 3 || cleanUser.length > 32) {
+    return res.status(400).json({ error: 'Username must be between 3 and 32 characters.' });
   }
-  if (!/^[a-zA-Z0-9_.-]+$/.test(cleanUser)) {
-    return res.status(400).json({ error: 'Username can only contain letters, numbers, underscores, dots, and hyphens.' });
+  if (!/^[a-zA-Z0-9_.\- ]+$/.test(cleanUser)) {
+    return res.status(400).json({ error: 'Username can only contain letters, numbers, spaces, underscores, dots, and hyphens.' });
   }
   if (!cleanEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
     return res.status(400).json({ error: 'Please provide a valid email address.' });
@@ -501,8 +501,9 @@ app.get('/api/chat', (req, res) => {
         username: author.username,
         role: author.role,
         avatarColor: author.avatarColor,
+        avatarUrl: author.avatarUrl || '',
         title: author.title
-      } : { username: 'Deleted User', role: 'member', avatarColor: '#6b7280' }
+      } : { username: 'Deleted User', role: 'member', avatarColor: '#6b7280', avatarUrl: '' }
     };
   });
   res.json({ messages });
@@ -536,6 +537,7 @@ app.post('/api/chat', requireAuth, (req, res) => {
         username: req.user.username,
         role: req.user.role,
         avatarColor: req.user.avatarColor,
+        avatarUrl: req.user.avatarUrl || '',
         title: req.user.title
       }
     }
@@ -1073,6 +1075,87 @@ app.patch('/api/admin/users/:userId/role', requireAdmin, (req, res) => {
   target.role = role;
   if (title !== undefined) target.title = String(title).trim().slice(0, 40) || target.title;
   logAudit('ROLE_UPDATE', req.user.username, target.username, `Role -> ${role}`);
+  saveDb();
+  res.json({ user: sanitizeUser(target, true) });
+});
+
+app.patch('/api/admin/users/:userId/rename', requireStaff, (req, res) => {
+  const db = getDb();
+  const target = db.users.find((u) => u.id === req.params.userId);
+  if (!target) return res.status(404).json({ error: 'User not found.' });
+
+  const newName = String(req.body?.username || '').trim().replace(/\s+/g, ' ');
+  if (newName.length < 3 || newName.length > 32) {
+    return res.status(400).json({ error: 'Username must be between 3 and 32 characters.' });
+  }
+  if (!/^[a-zA-Z0-9_.\- ]+$/.test(newName)) {
+    return res.status(400).json({ error: 'Username can only contain letters, numbers, spaces, underscores, dots, and hyphens.' });
+  }
+  const taken = db.users.some((u) => u.id !== target.id && u.username.toLowerCase() === newName.toLowerCase());
+  if (taken) {
+    return res.status(409).json({ error: 'That username is already taken.' });
+  }
+
+  const oldName = target.username;
+  target.username = newName;
+  logAudit('USER_RENAME', req.user.username, oldName, `Renamed to "${newName}"`);
+  saveDb();
+  res.json({ user: sanitizeUser(target, true) });
+});
+
+// ---- User Profiles (XenForo-style PFP, Banner, Bio) ----
+
+app.get('/api/users/:userId', (req, res) => {
+  const db = getDb();
+  const param = decodeURIComponent(req.params.userId || '').trim();
+  const target = db.users.find((u) => u.id === param || u.username.toLowerCase() === param.toLowerCase());
+  if (!target) return res.status(404).json({ error: 'User not found.' });
+
+  const me = getAuthUser(req);
+  const canSeePrivate = Boolean(me && (me.id === target.id || me.role === 'admin' || me.role === 'staff'));
+
+  const recentThreads = db.threads
+    .filter((t) => t.authorId === target.id)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    .slice(0, 8)
+    .map((t) => ({
+      id: t.id,
+      forumId: t.forumId,
+      title: t.title,
+      prefix: t.prefix,
+      prefixColor: t.prefixColor,
+      createdAt: t.createdAt,
+      views: t.views
+    }));
+
+  res.json({
+    profile: sanitizeUser(target, canSeePrivate),
+    recentThreads
+  });
+});
+
+app.patch('/api/users/me/profile', requireAuth, (req, res) => {
+  const { avatarUrl, bannerUrl, bio, title, gender } = req.body || {};
+  if (avatarUrl !== undefined) req.user.avatarUrl = String(avatarUrl).trim().slice(0, 500);
+  if (bannerUrl !== undefined) req.user.bannerUrl = String(bannerUrl).trim().slice(0, 500);
+  if (bio !== undefined) req.user.bio = String(bio).trim().slice(0, 600);
+  if (title !== undefined) req.user.title = String(title).trim().slice(0, 48) || req.user.title;
+  if (gender === 'Male' || gender === 'Female') req.user.gender = gender;
+  saveDb();
+  res.json({ user: sanitizeUser(req.user, true) });
+});
+
+app.patch('/api/admin/users/:userId/profile', requireStaff, (req, res) => {
+  const db = getDb();
+  const target = db.users.find((u) => u.id === req.params.userId);
+  if (!target) return res.status(404).json({ error: 'User not found.' });
+  const { avatarUrl, bannerUrl, bio, title, gender } = req.body || {};
+  if (avatarUrl !== undefined) target.avatarUrl = String(avatarUrl).trim().slice(0, 500);
+  if (bannerUrl !== undefined) target.bannerUrl = String(bannerUrl).trim().slice(0, 500);
+  if (bio !== undefined) target.bio = String(bio).trim().slice(0, 600);
+  if (title !== undefined) target.title = String(title).trim().slice(0, 48) || target.title;
+  if (gender === 'Male' || gender === 'Female') target.gender = gender;
+  logAudit('PROFILE_UPDATE', req.user.username, target.username, 'Updated profile PFP/banner/bio');
   saveDb();
   res.json({ user: sanitizeUser(target, true) });
 });

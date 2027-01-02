@@ -135,6 +135,16 @@ function roleBadge(role) {
   return '<span class="badge badge-member">Member</span>';
 }
 
+function avatarHtml(user, sizeClass = '') {
+  const name = user?.username || '?';
+  const initial = name[0] ? name[0].toUpperCase() : '?';
+  const color = escapeHtml(user?.avatarColor || '#4c7ef3');
+  if (user?.avatarUrl) {
+    return `<span class="avatar ${sizeClass}" style="background:${color}"><img src="${escapeHtml(user.avatarUrl)}" alt="${escapeHtml(name)}" /></span>`;
+  }
+  return `<span class="avatar ${sizeClass}" style="background:${color}">${escapeHtml(initial)}</span>`;
+}
+
 function getRobloxLuaScript() {
   const origin = window.location.origin;
   return `--[[
@@ -234,6 +244,12 @@ function updateHeader() {
     statusText.textContent = `${state.stats?.whitelisted || 0} Whitelisted · API Ready`;
   }
 
+  const discordUrl = state.settings?.discordUrl || 'https://discord.gg/tdw-network';
+  const gdl = document.getElementById('global-discord-link');
+  if (gdl) gdl.href = discordUrl;
+  const fdl = document.getElementById('footer-discord-link');
+  if (fdl) fdl.href = discordUrl;
+
   if (state.user) {
     const initial = (state.user.username || '?')[0].toUpperCase();
     navActionsEl.innerHTML = `
@@ -241,7 +257,7 @@ function updateHeader() {
         ${state.user.roblox?.linked ? '✓ Linked' : 'Link Roblox'}
       </a>
       <button type="button" class="user-pill" id="user-menu-btn">
-        <span class="avatar avatar-sm" style="background:${escapeHtml(state.user.avatarColor)}">${escapeHtml(initial)}</span>
+        ${avatarHtml(state.user, 'avatar-sm')}
         <span class="role-${escapeHtml(state.user.role)}" style="font-weight:600;font-size:13px;">${escapeHtml(state.user.username)}</span>
       </button>
     `;
@@ -297,7 +313,7 @@ async function renderRoute() {
   try {
     switch (state.route) {
       case 'home':
-        renderHome();
+        await renderHome();
         break;
       case 'forum':
         if (state.routeParam) {
@@ -333,6 +349,9 @@ async function renderRoute() {
         break;
       case 'admin':
         await renderAdminPanel();
+        break;
+      case 'profile':
+        await renderProfile(state.routeParam || (state.user ? state.user.id : ''));
         break;
       default:
         renderHome();
@@ -442,7 +461,7 @@ function openRegisterModal() {
       </div>
       <div class="form-group">
         <label class="form-label">Forum Username</label>
-        <input class="form-control" name="username" placeholder="3-24 characters" required minlength="3" maxlength="24" />
+        <input class="form-control" name="username" placeholder="e.g. Karl Homan (spaces allowed)" required minlength="3" maxlength="32" />
       </div>
       <div class="form-group">
         <label class="form-label">Email Address</label>
@@ -533,7 +552,7 @@ function openAccountModal() {
   const initial = u.username[0].toUpperCase();
   openModal(`
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
-      <div class="avatar avatar-lg" style="background:${escapeHtml(u.avatarColor)}">${escapeHtml(initial)}</div>
+      ${avatarHtml(u, 'avatar-lg')}
       <div>
         <div style="font-size:18px;font-weight:700;" class="role-${escapeHtml(u.role)}">${escapeHtml(u.username)}</div>
         <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
@@ -553,12 +572,14 @@ function openAccountModal() {
       </div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
-      <button type="button" class="btn btn-primary" id="acc-link-btn">Manage Roblox Link &amp; Whitelist</button>
+      <button type="button" class="btn btn-primary" id="acc-profile-btn">View / Edit My Profile (PFP &amp; Banner)</button>
+      <button type="button" class="btn btn-ghost" id="acc-link-btn">Manage Roblox Link &amp; Whitelist</button>
       ${(u.role === 'admin' || u.role === 'staff') ? '<button type="button" class="btn btn-ghost" id="acc-admin-btn">Open Admin Panel</button>' : ''}
       <button type="button" class="btn btn-danger" id="acc-logout-btn">Log out</button>
     </div>
   `);
 
+  document.getElementById('acc-profile-btn').onclick = () => { closeModal(); navigate(`profile/${encodeURIComponent(u.id)}`); };
   document.getElementById('acc-link-btn').onclick = () => { closeModal(); navigate('link-roblox'); };
   const admBtn = document.getElementById('acc-admin-btn');
   if (admBtn) admBtn.onclick = () => { closeModal(); navigate('admin'); };
@@ -622,9 +643,9 @@ function openSearchModal() {
   };
 }
 
-// ---- VIEW 1: HOMEPAGE (Hero + Exact HOW TO PLAY Carousel) ----
+// ---- VIEW 1: HOMEPAGE (TRIUMPH OF THE WILL + HOW TO PLAY + Highlights + Faction List + Discord) ----
 
-function renderHome() {
+async function renderHome() {
   const slides = [
     {
       img: '/images/slide-1.jpg',
@@ -652,7 +673,13 @@ function renderHome() {
     }
   ];
 
-  const stats = state.stats || {};
+  let groups = [];
+  try {
+    const gData = await api('/api/groups');
+    groups = gData.groups || [];
+  } catch {}
+
+  const discordUrl = state.settings?.discordUrl || 'https://discord.gg/tdw-network';
   state.carouselIndex = 0;
 
   appEl.innerHTML = `
@@ -660,13 +687,9 @@ function renderHome() {
       <div class="hero-bg-image"></div>
       <div class="hero-bg-overlay"></div>
       <div class="container hero-inner">
-        <div class="hero-badge">
-          <span class="pulse-dot"></span>
-          <span>${stats.gameOnline ? `${stats.livePlayers} Players In-Game Now` : 'Invite-Only Roblox Community'}</span>
-        </div>
-        <h1 class="hero-title">Welcome to TDW Network</h1>
+        <h1 class="hero-title">TRIUMPH<span class="hero-title-accent">OF THE WILL</span></h1>
         <p class="hero-subtitle">
-          An invite-only Roblox roleplay community backed by a modern XenForo-style forum, seamless Roblox account verification, and real-time whitelist API bridge.
+          Relive a historically accurate Nazi-occupied Germany on Roblox.
         </p>
         <div class="hero-cta">
           ${state.user
@@ -676,24 +699,6 @@ function renderHome() {
                <button type="button" class="btn btn-ghost btn-lg" id="hero-login-btn">Log in</button>
                <a href="#forum" class="btn btn-ghost btn-lg">Browse Forums</a>`
           }
-        </div>
-        <div class="hero-stats">
-          <div class="hero-stat">
-            <span class="hero-stat-value">${stats.members || 0}</span>
-            <span class="hero-stat-label">Members</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">${stats.whitelisted || 0}</span>
-            <span class="hero-stat-label">Whitelisted</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">${stats.threads || 0}</span>
-            <span class="hero-stat-label">Threads</span>
-          </div>
-          <div class="hero-stat">
-            <span class="hero-stat-value">${stats.onlineMembersCount || 0}</span>
-            <span class="hero-stat-label">Online Now</span>
-          </div>
         </div>
       </div>
     </section>
@@ -723,10 +728,6 @@ function renderHome() {
               ${slides.map((s, idx) => `
                 <div class="htp-slide ${idx === 0 ? 'active' : ''}" data-slide="${idx}">
                   <img src="${s.img}" alt="${escapeHtml(s.title)}" loading="eager" />
-                  <div class="htp-slide-caption">
-                    <strong>Step ${s.step} — ${escapeHtml(s.title)}</strong>
-                    <span>${escapeHtml(s.desc)}</span>
-                  </div>
                 </div>
               `).join('')}
               <button type="button" class="htp-arrow htp-arrow-prev" id="htp-prev" aria-label="Previous slide">‹</button>
@@ -748,24 +749,68 @@ function renderHome() {
       </div>
     </section>
 
-    <section class="home-features">
+    <section class="highlights-section">
       <div class="container">
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="feature-icon">${nodeIconSvg('shield')}</div>
-            <h3>Invite-Only Security</h3>
-            <p>Every account requires a verified invite code generated in the Admin Panel, keeping the community curated and accountable.</p>
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <img src="/images/authentic-warfare.jpg" alt="Authentic Warfare" class="highlight-img" />
+            <div class="highlight-body">
+              <h3>Authentic Warfare</h3>
+              <p>Experience tactical combat in dense forests with realistic military operations, machine gun emplacements, and coordinated squad movements.</p>
+            </div>
+          </article>
+          <article class="highlight-card">
+            <img src="/images/slide-1.jpg" alt="Historic Events" class="highlight-img" />
+            <div class="highlight-body">
+              <h3>Historic Events</h3>
+              <p>Participate in grand rallies and parades through authentic city squares, complete with period-accurate uniforms, flags, and architecture.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="factions-section" id="factions">
+      <div class="container">
+        <div class="htp-header" style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 class="htp-title" style="font-size:34px;">FACTION LIST</h2>
+            <p class="htp-subtitle">Browse active groups and divisions on the forum</p>
           </div>
-          <div class="feature-card">
-            <div class="feature-icon">${nodeIconSvg('gamepad')}</div>
-            <h3>Roblox Account Linking</h3>
-            <p>Connect your Roblox profile with a unique verification code via your bio or inside the game server itself.</p>
-          </div>
-          <div class="feature-card">
-            <div class="feature-icon">${nodeIconSvg('code')}</div>
-            <h3>Live API Whitelist Bridge</h3>
-            <p>Our built-in Express API serves real-time whitelist lookups to Roblox HttpService with instant kicks for unverified accounts.</p>
-          </div>
+          <a href="#groups" class="btn btn-ghost btn-sm">View All Groups →</a>
+        </div>
+
+        <div class="group-cards-grid">
+          ${groups.map((g) => `
+            <article class="group-card" data-home-gid="${escapeHtml(g.id)}">
+              <div class="group-card-banner" style="background-image:${g.bannerUrl ? `url('${escapeHtml(g.bannerUrl)}')` : `linear-gradient(135deg, ${escapeHtml(g.accentColor)}44, #14161b)`};"></div>
+              <div class="group-card-body">
+                <div class="group-card-pfp" style="background:${escapeHtml(g.accentColor)};">
+                  ${g.avatarUrl ? `<img src="${escapeHtml(g.avatarUrl)}" alt="${escapeHtml(g.name)}" />` : escapeHtml((g.name || 'G')[0])}
+                </div>
+                <div class="group-card-title">${escapeHtml(g.name)}</div>
+                <p class="group-card-tagline">${escapeHtml(g.tagline || g.description || 'Community faction')}</p>
+                <div class="group-card-meta">
+                  <span>${escapeHtml(g.category)}</span>
+                  <span class="badge ${g.privacy === 'public' ? 'badge-whitelisted' : g.privacy === 'invite' ? 'badge-blacklisted' : 'badge-pending'}">
+                    ${g.privacy === 'public' ? 'Public' : g.privacy === 'invite' ? 'Invite Only' : 'Request'}
+                  </span>
+                </div>
+              </div>
+            </article>
+          `).join('') || '<div class="xf-block" style="padding:28px;text-align:center;color:var(--text-muted);grid-column:1/-1;">No factions listed yet.</div>'}
+        </div>
+      </div>
+    </section>
+
+    <section class="discord-cta-section">
+      <div class="container">
+        <div class="discord-cta-box">
+          <h2>Join Our Discord</h2>
+          <p>Stay updated on announcements, invite waves, events, and community discussions.</p>
+          <a href="${escapeHtml(discordUrl)}" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
+            Join the Discord Server →
+          </a>
         </div>
       </div>
     </section>
@@ -775,6 +820,10 @@ function renderHome() {
   const heroLog = document.getElementById('hero-login-btn');
   if (heroReg) heroReg.onclick = openRegisterModal;
   if (heroLog) heroLog.onclick = openLoginModal;
+
+  document.querySelectorAll('[data-home-gid]').forEach((card) => {
+    card.onclick = () => navigate(`groups/${card.dataset.homeGid}`);
+  });
 
   function setSlide(idx) {
     state.carouselIndex = (idx + slides.length) % slides.length;
@@ -971,6 +1020,20 @@ async function renderForumIndex() {
     btn.onclick = () => copyText(window.location.href, 'Forum link copied to clipboard!');
   });
 
+  document.getElementById('chatbox-messages').addEventListener('click', async (e) => {
+    const delBtn = e.target.closest('[data-del-chat]');
+    if (delBtn) {
+      e.preventDefault();
+      if (!confirm('Delete this chat message?')) return;
+      try {
+        await api(`/api/admin/chat/${delBtn.dataset.delChat}`, { method: 'DELETE' });
+        const updated = await api('/api/chat');
+        chatBox.innerHTML = renderChatRows(updated.messages);
+        toast('Message deleted.', 'info');
+      } catch (err) { toast(err.message, 'error'); }
+    }
+  });
+
   document.getElementById('chatbox-form').onsubmit = async (e) => {
     e.preventDefault();
     if (!state.user) return openLoginModal();
@@ -1003,16 +1066,18 @@ async function renderForumIndex() {
 
 function renderChatRows(messages = []) {
   if (!messages.length) return '<div class="form-hint" style="padding:14px;">No chat messages yet. Say hello!</div>';
+  const isStaff = state.user && (state.user.role === 'admin' || state.user.role === 'staff');
   return messages.map((m) => `
     <div class="chat-row">
-      <span class="avatar avatar-sm" style="background:${escapeHtml(m.author?.avatarColor || '#5b8def')}">${escapeHtml((m.author?.username || '?')[0])}</span>
+      <a href="#profile/${encodeURIComponent(m.author?.id || '')}">${avatarHtml(m.author, 'avatar-sm')}</a>
       <div style="flex:1;min-width:0;">
         <div class="chat-meta">
-          <span class="chat-author role-${escapeHtml(m.author?.role || 'member')}">${escapeHtml(m.author?.username || 'Unknown')}</span>
+          <a href="#profile/${encodeURIComponent(m.author?.id || '')}" class="chat-author user-link role-${escapeHtml(m.author?.role || 'member')}">${escapeHtml(m.author?.username || 'Unknown')}</a>
           <span class="chat-time">${timeAgo(m.createdAt)}</span>
         </div>
         <div class="chat-text">${escapeHtml(m.content)}</div>
       </div>
+      ${isStaff ? `<button type="button" class="chat-del-btn" data-del-chat="${escapeHtml(m.id)}" title="Delete message">&times;</button>` : ''}
     </div>
   `).join('');
 }
@@ -1158,9 +1223,9 @@ async function renderThreadView(threadId) {
         return `
           <article class="xf-post">
             <div class="post-author-col">
-              <div class="avatar avatar-lg" style="background:${escapeHtml(p.author?.avatarColor || '#5b8def')}">${escapeHtml((p.author?.username || '?')[0])}</div>
+              <a href="#profile/${encodeURIComponent(p.author?.id || '')}">${avatarHtml(p.author, 'avatar-lg')}</a>
               <div>
-                <div class="post-author-name role-${escapeHtml(p.author?.role || 'member')}">${escapeHtml(p.author?.username || 'Deleted')}</div>
+                <a href="#profile/${encodeURIComponent(p.author?.id || '')}" class="post-author-name user-link role-${escapeHtml(p.author?.role || 'member')}">${escapeHtml(p.author?.username || 'Deleted')}</a>
                 <div class="post-author-title">${escapeHtml(p.author?.title || 'Member')}</div>
               </div>
               ${roleBadge(p.author?.role || 'member')}
@@ -1521,8 +1586,8 @@ async function renderMembers() {
   const loadList = async (filter = 'all', q = '') => {
     const data = await api(`/api/members?filter=${encodeURIComponent(filter)}&q=${encodeURIComponent(q)}`);
     document.getElementById('members-grid').innerHTML = data.members.map((m) => `
-      <div class="member-card">
-        <div class="avatar avatar-lg" style="background:${escapeHtml(m.avatarColor)}">${escapeHtml(m.username[0])}</div>
+      <a href="#profile/${encodeURIComponent(m.id)}" class="member-card">
+        ${avatarHtml(m, 'avatar-lg')}
         <div style="min-width:0;flex:1;">
           <div style="font-weight:700;" class="role-${escapeHtml(m.role)}">${escapeHtml(m.username)}</div>
           <div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">${escapeHtml(m.title || 'Member')}</div>
@@ -1532,7 +1597,7 @@ async function renderMembers() {
             ${(m.groupBadges || []).slice(0, 2).map((gb) => `<span class="group-role-pill" style="color:${escapeHtml(gb.roleColor)}">${escapeHtml(gb.roleName)}</span>`).join('')}
           </div>
         </div>
-      </div>
+      </a>
     `).join('') || '<p class="form-hint">No members match that filter.</p>';
   };
 
@@ -2235,9 +2300,9 @@ async function loadAdminTab() {
         <tr>
           <td>
             <div style="display:flex;align-items:center;gap:8px;">
-              <span class="avatar avatar-sm" style="background:${escapeHtml(u.avatarColor)}">${escapeHtml(u.username[0])}</span>
+              <a href="#profile/${encodeURIComponent(u.id)}">${avatarHtml(u, 'avatar-sm')}</a>
               <div>
-                <strong class="role-${escapeHtml(u.role)}">${escapeHtml(u.username)}</strong>
+                <a href="#profile/${encodeURIComponent(u.id)}" class="user-link"><strong class="role-${escapeHtml(u.role)}">${escapeHtml(u.username)}</strong></a>
                 <div style="font-size:11px;color:var(--text-muted);">${escapeHtml(u.email)}</div>
               </div>
             </div>
@@ -2247,13 +2312,22 @@ async function loadAdminTab() {
               ? `<strong>${escapeHtml(u.roblox.username)}</strong><div style="font-size:11px;color:var(--text-muted);">ID: ${escapeHtml(u.roblox.userId)}</div>`
               : `<span style="color:var(--text-muted);">Not linked</span>`}
           </td>
-          <td>${roleBadge(u.role)}</td>
+          <td>
+            ${state.user.role === 'admin'
+              ? `<select class="form-control" style="padding:4px 8px;font-size:12px;width:auto;" data-role-user="${u.id}">
+                   <option value="member" ${u.role === 'member' ? 'selected' : ''}>Member</option>
+                   <option value="staff" ${u.role === 'staff' ? 'selected' : ''}>Staff</option>
+                   <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                 </select>`
+              : roleBadge(u.role)}
+          </td>
           <td>${whitelistBadge(u.whitelist?.status)}</td>
           <td>
             <div style="display:flex;gap:5px;flex-wrap:wrap;">
               <button class="btn btn-success btn-sm" data-wl-act="whitelisted" data-uid="${u.id}">Whitelist</button>
               <button class="btn btn-warning btn-sm" data-wl-act="pending" data-uid="${u.id}">Pending</button>
               <button class="btn btn-danger btn-sm" data-wl-act="blacklisted" data-uid="${u.id}">Blacklist</button>
+              <button class="btn btn-ghost btn-sm" data-rename-user="${u.id}" data-uname="${escapeHtml(u.username)}">Rename</button>
               <button class="btn btn-ghost btn-sm" data-force-link="${u.id}" data-uname="${escapeHtml(u.username)}">Link RBLX</button>
             </div>
           </td>
@@ -2269,6 +2343,35 @@ async function loadAdminTab() {
           });
           toast(`Updated whitelist status to ${newStatus}.`, 'success');
           loadUsers(status, q);
+        };
+      });
+
+      document.querySelectorAll('[data-role-user]').forEach((sel) => {
+        sel.onchange = async () => {
+          try {
+            await api(`/api/admin/users/${sel.dataset.roleUser}/role`, {
+              method: 'PATCH',
+              body: JSON.stringify({ role: sel.value })
+            });
+            toast(`Updated user role to ${sel.value}.`, 'success');
+            loadUsers(status, q);
+          } catch (err) { toast(err.message, 'error'); }
+        };
+      });
+
+      document.querySelectorAll('[data-rename-user]').forEach((btn) => {
+        btn.onclick = async () => {
+          const nextName = prompt(`Enter new username for "${btn.dataset.uname}" (spaces allowed, e.g. Karl Homan):`, btn.dataset.uname);
+          if (!nextName || nextName.trim() === btn.dataset.uname) return;
+          try {
+            await api(`/api/admin/users/${btn.dataset.renameUser}/rename`, {
+              method: 'PATCH',
+              body: JSON.stringify({ username: nextName.trim() })
+            });
+            toast(`Renamed to "${nextName.trim()}"!`, 'success');
+            await bootstrap();
+            loadUsers(status, q);
+          } catch (err) { toast(err.message, 'error'); }
         };
       });
 
@@ -2553,6 +2656,172 @@ async function loadAdminTab() {
       toast('Settings saved!', 'success');
     };
   }
+}
+
+// ---- VIEW 9: XENFORO USER PROFILE (PFP, Banner, Bio, Group Roles) ----
+
+async function renderProfile(userId) {
+  if (!userId) {
+    appEl.innerHTML = `<div class="container page-wrap"><div class="xf-block" style="padding:32px;text-align:center;"><h3>Profile not found</h3><a href="#members" class="btn btn-primary btn-sm">Browse Members</a></div></div>`;
+    return;
+  }
+
+  const data = await api(`/api/users/${encodeURIComponent(userId)}`);
+  const p = data.profile;
+  const isOwner = state.user && state.user.id === p.id;
+  const isStaff = state.user && (state.user.role === 'admin' || state.user.role === 'staff');
+  const canEdit = isOwner || isStaff;
+
+  appEl.innerHTML = `
+    <div class="container page-wrap">
+      <div class="profile-header-card">
+        <div class="profile-banner" style="${p.bannerUrl ? `background-image:url('${escapeHtml(p.bannerUrl)}');` : ''}"></div>
+        <div class="profile-header-body">
+          ${avatarHtml(p, 'profile-avatar')}
+          <div class="profile-meta">
+            <h1 class="profile-username role-${escapeHtml(p.role)}">${escapeHtml(p.username)}</h1>
+            <div class="profile-title-text">${escapeHtml(p.title || 'Member')}</div>
+            <div class="profile-badges">
+              ${roleBadge(p.role)}
+              ${whitelistBadge(p.whitelist?.status)}
+              ${(p.groupBadges || []).map((gb) => `<a href="#groups/${escapeHtml(gb.groupId)}" class="group-role-pill" style="color:${escapeHtml(gb.roleColor)}">${escapeHtml(gb.groupName)} · ${escapeHtml(gb.roleName)}</a>`).join('')}
+            </div>
+          </div>
+          ${canEdit ? `
+            <div class="profile-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btn-edit-profile">Edit Profile</button>
+              ${isStaff ? `<button type="button" class="btn btn-ghost btn-sm" id="btn-rename-profile">Rename</button>` : ''}
+            </div>` : ''}
+        </div>
+      </div>
+
+      <div class="profile-grid">
+        <div>
+          <div class="xf-block">
+            <div class="xf-block-header"><h2>Overview</h2></div>
+            <div class="xf-block-body">
+              <div class="stat-list">
+                <div class="stat-pair"><span>Joined</span><strong>${new Date(p.joinedAt).toLocaleDateString()}</strong></div>
+                <div class="stat-pair"><span>Last Seen</span><strong>${timeAgo(p.lastSeen)}</strong></div>
+                <div class="stat-pair"><span>Messages</span><strong>${p.messagesCount || 0}</strong></div>
+                <div class="stat-pair"><span>Threads</span><strong>${p.threadsCount || 0}</strong></div>
+                <div class="stat-pair"><span>Reactions</span><strong>${p.reactionsReceived || 0}</strong></div>
+                <div class="stat-pair"><span>Gender</span><strong>${escapeHtml(p.gender || 'Male')}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="xf-block">
+            <div class="xf-block-header"><h2>Roblox Account</h2></div>
+            <div class="xf-block-body">
+              ${p.roblox?.linked ? `
+                <div style="display:flex;align-items:center;gap:12px;">
+                  ${p.roblox.avatarUrl ? `<img src="${escapeHtml(p.roblox.avatarUrl)}" alt="${escapeHtml(p.roblox.username)}" style="width:48px;height:48px;border-radius:8px;background:#1a1d24;border:1px solid var(--border);" />` : ''}
+                  <div>
+                    <div style="font-weight:700;">${escapeHtml(p.roblox.displayName || p.roblox.username)}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">@${escapeHtml(p.roblox.username)} · ID ${escapeHtml(p.roblox.userId)}</div>
+                    <a href="https://www.roblox.com/users/${encodeURIComponent(p.roblox.userId)}/profile" target="_blank" rel="noopener" style="font-size:12px;color:#7ea6ff;">Open Roblox Profile ↗</a>
+                  </div>
+                </div>
+              ` : '<p class="form-hint" style="margin:0;">No Roblox account linked yet.</p>'}
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="xf-block">
+            <div class="xf-block-header"><h2>About</h2></div>
+            <div class="xf-block-body">
+              <p style="margin:0;color:var(--text-secondary);white-space:pre-wrap;">${escapeHtml(p.bio || 'No bio added yet.')}</p>
+            </div>
+          </div>
+
+          <div class="xf-block">
+            <div class="xf-block-header"><h2>Recent Threads</h2></div>
+            ${(data.recentThreads || []).length ? data.recentThreads.map((t) => `
+              <a href="#thread/${escapeHtml(t.id)}" class="node-row" style="grid-template-columns:1fr auto;">
+                <div>
+                  ${t.prefix ? `<span class="thread-prefix" style="background:${escapeHtml(t.prefixColor)}">${escapeHtml(t.prefix)}</span>` : ''}
+                  <strong>${escapeHtml(t.title)}</strong>
+                </div>
+                <span style="font-size:12px;color:var(--text-muted);">${timeAgo(t.createdAt)}</span>
+              </a>
+            `).join('') : '<div style="padding:20px;color:var(--text-muted);font-size:13px;">No threads started yet.</div>'}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const editBtn = document.getElementById('btn-edit-profile');
+  if (editBtn) editBtn.onclick = () => openEditProfileModal(p, !isOwner && isStaff);
+
+  const renBtn = document.getElementById('btn-rename-profile');
+  if (renBtn) renBtn.onclick = async () => {
+    const nextName = prompt(`Enter new username for "${p.username}" (spaces allowed, e.g. Karl Homan):`, p.username);
+    if (!nextName || nextName.trim() === p.username) return;
+    try {
+      await api(`/api/admin/users/${p.id}/rename`, { method: 'PATCH', body: JSON.stringify({ username: nextName.trim() }) });
+      toast(`Renamed to "${nextName.trim()}"!`, 'success');
+      await bootstrap();
+      renderProfile(p.id);
+    } catch (err) { toast(err.message, 'error'); }
+  };
+}
+
+function openEditProfileModal(profile, isAdminEdit = false) {
+  openModal(`
+    <h2 class="modal-title">Edit Profile — ${escapeHtml(profile.username)}</h2>
+    <p class="modal-subtitle">Customize your profile picture, banner image, bio, and display title.</p>
+    <form id="edit-profile-form">
+      <div class="form-group">
+        <label class="form-label">Profile Picture (PFP) URL</label>
+        <input class="form-control" name="avatarUrl" value="${escapeHtml(profile.avatarUrl || '')}" placeholder="https://... (leave blank for colored initial)" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Profile Banner Image URL</label>
+        <input class="form-control" name="bannerUrl" value="${escapeHtml(profile.bannerUrl || '')}" placeholder="https://... or /images/slide-4.jpg" />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 140px;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Custom Title</label>
+          <input class="form-control" name="title" value="${escapeHtml(profile.title || '')}" maxlength="48" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Gender</label>
+          <select class="form-control" name="gender">
+            <option value="Male" ${(profile.gender || 'Male') === 'Male' ? 'selected' : ''}>Male</option>
+            <option value="Female" ${profile.gender === 'Female' ? 'selected' : ''}>Female</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">About / Bio</label>
+        <textarea class="form-control" name="bio" maxlength="600" placeholder="Write something about yourself...">${escapeHtml(profile.bio || '')}</textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Save Profile</button>
+    </form>
+  `, true);
+
+  document.getElementById('edit-profile-form').onsubmit = async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      avatarUrl: fd.get('avatarUrl'),
+      bannerUrl: fd.get('bannerUrl'),
+      title: fd.get('title'),
+      gender: fd.get('gender'),
+      bio: fd.get('bio')
+    };
+    const url = isAdminEdit ? `/api/admin/users/${profile.id}/profile` : '/api/users/me/profile';
+    try {
+      await api(url, { method: 'PATCH', body: JSON.stringify(payload) });
+      closeModal();
+      toast('Profile updated!', 'success');
+      await bootstrap();
+      renderProfile(profile.id);
+    } catch (err) { toast(err.message, 'error'); }
+  };
 }
 
 // ---- Global Event Wiring ----

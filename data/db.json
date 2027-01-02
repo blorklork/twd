@@ -23,7 +23,7 @@
       "avatarColor": "#5b8def",
       "title": "Network Administrator",
       "joinedAt": "2026-09-03T15:38:49.198Z",
-      "lastSeen": "2027-01-01T16:43:52.730Z",
+      "lastSeen": "2027-01-02T14:42:00.774Z",
       "invitedBy": null,
       "inviteCodeUsed": "SYSTEM",
       "roblox": {
@@ -47,7 +47,11 @@
       },
       "messagesCount": 26,
       "threadsCount": 6,
-      "reactionsReceived": 51
+      "reactionsReceived": 51,
+      "avatarUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTqIQs2UQvmHIenmRp3qgjJx9qj6RedfUMHPV75G7g1Q&s=10",
+      "bannerUrl": "https://i.pinimg.com/1200x/8a/71/aa/8a71aaf8a8f7706823303d13c9c1c42f.jpg",
+      "bio": "sxyed wuz here",
+      "gender": "Male"
     },
     {
       "id": "usr_eaedf167c118",
@@ -176,6 +180,38 @@
       "messagesCount": 1,
       "threadsCount": 0,
       "reactionsReceived": 0
+    },
+    {
+      "id": "usr_df496d24a6b2",
+      "username": "Adolf Hitler",
+      "email": "hitler@tdw.network",
+      "passwordHash": "$2a$10$BwqqL2NTSRjwXgDOzlNiqOaneaoAMBjcktVydXtzZyvSvLYbsSLIW",
+      "role": "member",
+      "avatarColor": "#5b8def",
+      "title": "New Member",
+      "joinedAt": "2027-01-02T14:27:02.469Z",
+      "lastSeen": "2027-01-02T14:27:02.732Z",
+      "invitedBy": "usr_9da5b7b17b90",
+      "inviteCodeUsed": "TDW-4225-167C",
+      "roblox": {
+        "linked": false,
+        "userId": null,
+        "username": null,
+        "displayName": null,
+        "linkedAt": null,
+        "verifyCode": null,
+        "pendingUsername": null,
+        "pendingUserId": null
+      },
+      "whitelist": {
+        "status": "none",
+        "updatedAt": "2027-01-02T14:27:02.469Z",
+        "updatedBy": "SYSTEM",
+        "reason": "Link your Roblox account to apply for whitelist."
+      },
+      "messagesCount": 0,
+      "threadsCount": 0,
+      "reactionsReceived": 0
     }
   ],
   "invites": [
@@ -225,8 +261,14 @@
       "createdByUsername": "Admin",
       "createdAt": "2027-01-01T16:07:43.679Z",
       "maxUses": 20,
-      "uses": 0,
-      "usedBy": [],
+      "uses": 1,
+      "usedBy": [
+        {
+          "userId": "usr_df496d24a6b2",
+          "username": "Adolf Hitler",
+          "usedAt": "2027-01-02T14:27:02.469Z"
+        }
+      ],
       "expiresAt": null,
       "revoked": false,
       "note": ""
@@ -539,6 +581,46 @@
   ],
   "auditLogs": [
     {
+      "id": "log_fb154a2b0ea9",
+      "action": "USER_RENAME",
+      "actor": "Admin",
+      "target": "mf retard",
+      "details": "Renamed to \"Adolf Hitler\"",
+      "createdAt": "2027-01-02T14:28:16.871Z"
+    },
+    {
+      "id": "log_309861f2d31e",
+      "action": "USER_RENAME",
+      "actor": "Admin",
+      "target": "Adolf Hitler",
+      "details": "Renamed to \"mf retard\"",
+      "createdAt": "2027-01-02T14:27:50.781Z"
+    },
+    {
+      "id": "log_08d166947eaf",
+      "action": "USER_REGISTER",
+      "actor": "Adolf Hitler",
+      "target": "Adolf Hitler",
+      "details": "Registered using invite code TDW-4225-167C",
+      "createdAt": "2027-01-02T14:27:02.679Z"
+    },
+    {
+      "id": "log_76147940654f",
+      "action": "USER_RENAME",
+      "actor": "Admin",
+      "target": "Karl Homan",
+      "details": "Renamed to \"EliasR\"",
+      "createdAt": "2027-01-02T14:21:14.549Z"
+    },
+    {
+      "id": "log_b19f1cb89a39",
+      "action": "USER_RENAME",
+      "actor": "Admin",
+      "target": "EliasR",
+      "details": "Renamed to \"Karl Homan\"",
+      "createdAt": "2027-01-02T14:21:14.538Z"
+    },
+    {
       "id": "log_b050aac5e533",
       "action": "GROUP_CREATE",
       "actor": "Admin",
@@ -833,7 +915,7 @@
       "accentColor": "#4c7ef3",
       "robloxDivisionName": "",
       "robloxUniformSet": "",
-      "views": 2,
+      "views": 5,
       "createdAt": "2027-01-01T16:48:15.322Z",
       "createdBy": "usr_9da5b7b17b90",
       "roles": [
